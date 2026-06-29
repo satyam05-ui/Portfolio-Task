@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Personal | Portfolio</title>
+  <style>
+ <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Your requested light theme */
+    :root {
+      --bg: #f0eef1;
+      --surface: #e9e7eb;
+      --text: #18181b;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --border-hover: #a1a1aa;
+      --black: #000000;
+      /* Accent colors derived from your palette for the advanced UI elements */
+      --accent: var(--black);
+      --accent-glow: rgba(0, 0, 0, 0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* --- Advanced Navigation with Light Glassmorphism --- */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(240, 238, 241, 0.85); /* Matches --bg */
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 8%;
+      display: flex; justify-content: space-between; align-items: center;
+      height: 70px;
+      transition: all 0.3s ease;
+    }
+    .nav-logo {
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--text); letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.85rem;
+      font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    section { padding: 120px 8% 60px; max-width: 1200px; margin: 0 auto; }
+    
+    .section-header { margin-bottom: 3.5rem; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; display: block;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--text); font-weight: 700; letter-spacing: -0.03em;
+    }
+
+    /* --- Hero Section --- */
+    #home { min-height: 100vh; display: flex; align-items: center; padding-top: 100px; }
+    .hero-inner { max-width: 700px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center;
+      font-size: 0.8rem; font-weight: 500; color: var(--text); margin-bottom: 1.5rem;
+      padding: 0.4rem 1rem; background: rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border-hover); border-radius: 50px;
+    }
+    .hero-name {
+      font-size: clamp(3rem, 7vw, 5rem);
+      line-height: 1.1; font-weight: 700;
+      color: var(--text); margin-bottom: 1.5rem; letter-spacing: -0.03em;
+    }
+    .hero-title {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--muted); font-weight: 400; margin-bottom: 1.5rem;
+    }
+    .hero-bio {
+      font-size: 1.05rem; color: var(--muted);
+      line-height: 1.7; margin-bottom: 2.5rem;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    
+    /* Buttons */
+    .btn-primary {
+      background: var(--accent); color: var(--bg);
+      padding: 0.8rem 1.8rem; border-radius: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px var(--accent-glow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--accent-glow); }
+    
+    .btn-outline {
+      background: transparent; color: var(--text);
+      padding: 0.8rem 1.8rem; border-radius: 6px;
+      border: 1px solid var(--border-hover);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--bg); background: var(--accent); }
+
+    /* --- NEW: Internship Tracker Section --- */
+    .tracker-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;
+    }
+    .track-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1.5rem;
+      border-left: 4px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    .track-card.active { border-left-color: var(--accent); background: rgba(0, 0, 0, 0.03); }
+    .track-date { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem; display: block; }
+    .track-title { font-size: 1.1rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
+    .track-desc { font-size: 0.9rem; color: var(--muted); }
+    .progress-bar { width: 100%; height: 6px; background: var(--bg); border-radius: 4px; margin-top: 1rem; overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 1s ease; }
+
+    /* --- Projects & Skills --- */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
+    .skill-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1.2rem 1rem; text-align: center; transition: all 0.3s ease;
+    }
+    .skill-card:hover { border-color: var(--border-hover); transform: translateY(-5px); background: #ffffff; }
+    .skill-name { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+    
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
+      transition: all 0.3s ease;
+    }
+    .project-card:hover { border-color: var(--border-hover); box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1); transform: translateY(-5px); background: #ffffff; }
+    .project-header-row { padding: 1.5rem 1.5rem 0; display: flex; justify-content: space-between; align-items: flex-start; }
+    .project-badge { font-size: 0.7rem; font-weight: 600; color: var(--bg); background: var(--accent); padding: 0.2rem 0.6rem; border-radius: 50px; }
+    .project-body { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+    .project-title { font-size: 1.25rem; font-weight: 600; color: var(--text); margin-bottom: 0.75rem; }
+    .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.5rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; margin-bottom: 1.5rem; }
+    .tag { font-size: 0.75rem; padding: 0.3rem 0.8rem; border-radius: 50px; background: rgba(0,0,0,0.04); color: var(--text); border: 1px solid var(--border); }
+    .project-links { display: flex; gap: 1.2rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+    .project-link { font-size: 0.85rem; font-weight: 600; color: var(--text); text-decoration: none; transition: color 0.2s; }
+    .project-link:hover { color: var(--muted); }
+
+    /* --- Contact Form --- */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; }
+    .contact-form input, .contact-form textarea {
+      background: #ffffff; border: 1px solid var(--border);
+      border-radius: 6px; padding: 1rem; font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem; color: var(--text); outline: none; transition: all 0.3s; width: 100%; margin-bottom: 1rem;
+    }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--border-hover); background: #ffffff; box-shadow: 0 0 0 3px rgba(0,0,0,0.05); }
+    .contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--muted); }
+    .contact-form textarea { resize: vertical; min-height: 150px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 2.5rem 8%;
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+    }
+    
+    /* --- Responsive Styling --- */
+    @media (max-width: 868px) {
+      #home { text-align: center; justify-content: center; }
+      .hero-ctas { justify-content: center; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      nav .nav-links { display: none; }
+      footer { flex-direction: column; gap: 1.2rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Portfolio</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Available for internship</span>
+      <h1 class="hero-name">Satyam Arora</h1>
+      <p class="hero-title">Web Developer &amp; BCA Student</p>
+      <p class="hero-bio">Building real-world web applications with Python, Flask, and modern frontend technologies. Passionate about clean code, intuitive UI, and solving problems that matter.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="c:\Users\dubey\Downloads\Prateeksha_Dubey.resume (1).pdf" class="btn-outline">Download Resume</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-header">
+      <span class="section-label">About Me</span>
+      <h2 class="section-title">Who I Am</h2>
+    </div>
+    <div class="about-content">
+      <div class="about-text">
+        <p>I'm a BCA student at Graphic Era University, Dehradun, with a strong academic record and a deep passion for web development.</p>
+        <p>My strongest project is a Smart Complaint Management System featuring automated escalation logic, Kanban dashboards, real-time tracking, and AI voice dictation.</p>
+        <p>Currently expanding into the MERN stack while continuing to sharpen Python/Flask backend development and LeetCode problem solving.</p>
+        <div class="about-chips">
+          <span class="chip">Graphic Era University</span>
+          <span class="chip">Dehradun</span>
+          <span class="chip">Web Development</span>
+          <span class="chip">Open to Internships</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-header">
+      <span class="section-label">What I Know</span>
+      <h2 class="section-title">My Skills</h2>
+    </div>
+    <div class="skills-grid">
+       <div class="skill-card"><div class="skill-name">CSS</div><div class="skill-level">Proficient</div></div>
+      <div class="skill-card"><div class="skill-name">Generative AI</div><div class="skill-level">Proficient</div></div>
+      <div class="skill-card"><div class="skill-name">Python</div><div class="skill-level">Proficient</div></div>
+      <div class="skill-card"><div class="skill-name">Flask</div><div class="skill-level">Proficient</div></div>
+      <div class="skill-card"><div class="skill-name">HTML</div><div class="skill-level">Advanced</div></div>
+      <div class="skill-card"><div class="skill-name">CSS</div><div class="skill-level">Advanced</div></div>
+      <div class="skill-card"><div class="skill-name">Tailwind CSS</div><div class="skill-level">Proficient</div></div>
+      <div class="skill-card"><div class="skill-name">JavaScript</div><div class="skill-level">Intermediate</div></div>
+      <div class="skill-card"><div class="skill-name">MongoDB</div><div class="skill-level">Intermediate</div></div>
+      <div class="skill-card"><div class="skill-name">MySQL</div><div class="skill-level">Intermediate</div></div>
+      <div class="skill-card"><div class="skill-name">SQLite</div><div class="skill-level">Proficient</div></div>
+      <div class="skill-card"><div class="skill-name">React</div><div class="skill-level">Learning</div></div>
+      <div class="skill-card"><div class="skill-name">Node.js</div><div class="skill-level">Learning</div></div>
+      <div class="skill-card"><div class="skill-name">Git / GitHub</div><div class="skill-level">Intermediate</div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-header">
+      <span class="section-label">What I've Built</span>
+      <h2 class="section-title">My Projects</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-header-row">
+          <div class="project-title" style="margin-bottom: 0;">Smart Complaint Management System</div>
+          <span class="project-badge">Featured</span>
+        </div>
+        <div class="project-body">
+          <div class="project-desc">Automated escalation logic, Kanban dashboard, real-time tracking, Chart.js visualizations, and AI voice dictation.</div>
+          <div class="project-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">Chart.js</span></div>
+          <div class="project-links"><a href="#" class="project-link">Live Demo -></a><a href="#" class="project-link">GitHub -></a></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header-row">
+          <div class="project-title" style="margin-bottom: 0;">Assignflow</div>
+        </div>
+        <div class="project-body">
+          <div class="project-desc">Assignment management System </div>
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">MongoDB</span><span class="tag">Tailwind</span></div>
+          <div class="project-links"><a href="#" class="project-link">Live Demo -></a><a href="#" class="project-link">GitHub -></a></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header-row">
+          <div class="project-title" style="margin-bottom: 0;">Smart home Automation using Voice Control</div>
+        </div>
+        <div class="project-body">
+          <div class="project-desc">Performing task related to home automation taking voice commands .</div>
+          <div class="project-tags"><span class="tag">Python</span><span class="tag">tkinter/gui</span><span class="tag">GUI</span><span class="tag">My sql</span></div>
+          <div class="project-links"><a href="#" class="project-link">Live Demo -></a><a href="#" class="project-link">GitHub -></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-header">
+      <span class="section-label">Say Hello</span>
+      <h2 class="section-title">Get In Touch</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Let's work together</h3>
+        <p>I'm actively looking for web development internship opportunities. If you're a startup or team looking for a dedicated developer, I'd love to hear from you.</p>
+        <div class="contact-details">
+          <div class="contact-item"><span class="contact-label">Email</span><span>satyamar9@example.com</span></div>
+          <div class="contact-item"><span class="contact-label">Phone</span><span>+91 8178799220</span></div>
+          <div class="contact-item"><span class="contact-label">Location</span><span>Dehradun, Uttarakhand, India</span></div>
+          <div class="contact-item"><span class="contact-label">LinkedIn</span><span>linkedin.com/in/satyam-arora0506/</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <input type="text" placeholder="Your Name" />
+          <input type="email" placeholder="Your Email" />
+          <input type="text" placeholder="Subject" />
+          <textarea placeholder="Your Message"></textarea>
+          <button class="btn-primary" onclick="alert('Message sent! (Demo)')">Send Message -></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-copy">© 2025 Satyam Arora. Crafted in Dehradun.</div>
+    <div class="footer-links">
+      <a href="#" title="GitHub">GitHub</a>
+      <a href="#" title="LinkedIn">LinkedIn</a>
+      <a href="#" title="Email">Email</a>
+    </div>
+  </footer>
+
+</body>
+</html>
